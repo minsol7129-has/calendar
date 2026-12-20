@@ -71,3 +71,28 @@ li.rank.full{background:var(--allbg);box-shadow:inset 0 0 0 2px var(--all)}
 .warn{background:var(--allbg);border-radius:20px;padding:16px 18px;font-size:15px}
 .warn code{font-size:14px}
 [hidden]{display:none!important}
+:root{--no:light-dark(#d23a2e,#ff6b5f);--nobg:light-dark(#fde8e6,#3a1c1a)}
+.pwbox{display:grid;gap:10px;width:min(100%,340px);text-align:start}
+.pwbox label{font-weight:600}
+.pwbox input{font:inherit;font-size:16px;min-height:48px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:14px;padding:0 14px}
+.err{color:var(--no);font-size:14px;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:5px;border-radius:18px;margin-top:16px}
+.seg button{border-radius:14px;background:none;font-size:15px;font-weight:600;color:var(--mute);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.08)}
+.seg .x{color:var(--no);font-weight:800}
+.sw.ring{background:none!important;box-shadow:inset 0 0 0 2px var(--me)}
+.sw.nosw{background:var(--nobg);box-shadow:inset 0 0 0 1.5px var(--no)}
+.d.part b{box-shadow:inset 0 0 0 2.5px var(--me)}
+.d.no b{background:var(--nobg);color:var(--no);text-decoration:line-through;text-decoration-thickness:2px}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.slots button{min-height:40px;padding:0 14px;font-size:15px;font-weight:600;background:var(--card);border-radius:12px}
+.slots button[aria-pressed=true]{background:var(--me);color:#fff}
+.slots .nobtn[aria-pressed=true]{background:var(--no)}
+.mylabel{font-size:14px;color:var(--mute);margin-top:14px}
+.people{display:grid;gap:6px;margin-top:12px;font-size:15px}
+.people div{display:flex;justify-content:space-between;gap:10px}
+.people .nm::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:8px;vertical-align:1px}
+.people .ok{font-weight:600}.people .bad{color:var(--no);font-weight:600}.people .none{color:var(--mute)}
+.rank .nos{grid-column:2/4;font-size:13px;color:var(--no)}
+.lockbadge{font-size:13px;color:var(--mute)}
+.sw.me{background:var(--me)}

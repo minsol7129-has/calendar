@@ -27,7 +27,21 @@
 <section id="start" class="center" hidden>
   <h2>새 모임 만들기</h2>
   <p>모임을 만들면 우리끼리만 쓰는 링크가 생겨요.<br>그 링크를 친구들에게 카톡으로 보내주세요.</p>
-  <button class="big" id="newRoom">모임 만들기</button>
+  <form id="newForm" class="pwbox">
+    <label for="newPw">모임 비밀번호 <span class="hint">(선택)</span></label>
+    <input id="newPw" maxlength="30" placeholder="비워두면 비밀번호 없이 만들어요" autocomplete="off">
+    <button class="big">모임 만들기</button>
+  </form>
+</section>
+
+<section id="lock" class="center" hidden>
+  <h2>🔒 비밀번호가 걸린 모임이에요</h2>
+  <p>모임을 만든 친구에게 받은 비밀번호를 입력하세요.</p>
+  <form id="lockForm" class="pwbox">
+    <input id="pwIn" type="password" maxlength="30" placeholder="비밀번호" autocomplete="current-password">
+    <button class="big">들어가기</button>
+    <p id="pwErr" class="err" hidden>비밀번호가 틀렸어요. 다시 확인해 주세요.</p>
+  </form>
 </section>
 
 <div id="app" hidden style="display:grid;gap:16px">
@@ -39,8 +53,12 @@
 
 <section aria-labelledby="mon">
   <div class="row between"><h2 class="mon" id="mon"></h2><div class="row nav"><button id="prev" aria-label="이전 달">‹</button><button id="next" aria-label="다음 달">›</button></div></div>
+  <div class="seg" id="modeSeg" role="group" aria-label="체크 방식">
+    <button data-mode="yes" aria-pressed="true"><i class="sw me"></i>되는 날 체크</button>
+    <button data-mode="no" aria-pressed="false"><span class="x">✕</span>안 되는 날 체크</button>
+  </div>
   <div class="grid" id="grid"></div>
-  <div class="legend"><span><i class="sw" id="meSw"></i>내가 되는 날</span><span><i class="sw" style="background:var(--allbg);box-shadow:inset 0 0 0 2px var(--all)"></i>모두 되는 날</span><span>점 = 되는 사람</span></div>
+  <div class="legend"><span><i class="sw me"></i>종일 가능</span><span><i class="sw ring"></i>일부 시간만</span><span><i class="sw nosw"></i>안 돼요</span><span><i class="sw" style="background:var(--allbg);box-shadow:inset 0 0 0 2px var(--all)"></i>모두 되는 날</span></div>
   <p class="hint" id="help" style="margin:12px 0 0"></p>
   <div class="detail" id="detail"></div>
 </section>
@@ -50,7 +68,7 @@
   <ol id="best"></ol>
 </section>
 
-<p class="note">이 링크를 가진 사람만 볼 수 있어요. 입력한 내용은 바로 모두에게 보여요.</p>
+<p class="note" id="foot">이 링크를 가진 사람만 볼 수 있어요. 입력한 내용은 바로 모두에게 보여요.</p>
 </div>
 </main>
 <script type="module" src="app.js"></script>
