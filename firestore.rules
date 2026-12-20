@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 모임 코드(16자 이상)를 정확히 아는 사람만 그 모임을 읽고 쓸 수 있어요.
+    // 모임 목록 자체는 아무도 볼 수 없어서, 코드를 모르면 찾을 방법이 없어요.
+    match /rooms/{room}/members/{member} {
+      allow read, delete: if room.size() >= 16;
+      allow create, update: if room.size() >= 16
+        && request.resource.data.keys().hasOnly(['name', 'color', 'order', 'dates'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 12
+        && request.resource.data.color is string
+        && request.resource.data.order is number
+        && request.resource.data.dates is list
+        && request.resource.data.dates.size() <= 400;
+    }
+  }
+}
