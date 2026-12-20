@@ -1,6 +1,9 @@
 import { firebaseConfig } from './firebase-config.js';
 
-const COLORS = ['#3366ee', '#e0364f', '#2e9e6b', '#e08a2c', '#8b5cf6', '#0ea5b7', '#ec4899', '#8d6e63'];
+const COLORS = ['#9ab8ff', '#ffa3b8', '#8fd8b4', '#ffc58f', '#c7aaff', '#8dd6e3', '#f7aedb', '#d9bfa6'];
+// 예전에 만든 모임의 진한 색도 파스텔로 바꿔서 보여줘요
+const OLD = ['#3366ee', '#e0364f', '#2e9e6b', '#e08a2c', '#8b5cf6', '#0ea5b7', '#ec4899', '#8d6e63'];
+const pastel = c => { const i = OLD.indexOf(String(c).toLowerCase()); return i < 0 ? c : COLORS[i]; };
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 // 시간대: a=오전, p=오후, e=저녁
 const SLOTS = [['a', '오전'], ['p', '오후'], ['e', '저녁']];
@@ -108,7 +111,7 @@ function render() {
   const L = list();
   if (!members[st.cur]) st.cur = L[0]?.id || null;
   const m = me();
-  document.documentElement.style.setProperty('--me', m ? m.color : '#888');
+  document.documentElement.style.setProperty('--me', m ? m.color : '#c9c2d4');
   $('pickInfo').textContent = m ? m.name + ' · ' + daysChosen(m) + '일 가능' : '';
   $('chips').innerHTML = L.map(p => `<button class="chip" data-id="${esc(p.id)}" aria-pressed="${p.id === st.cur}"><i style="background:${esc(p.color)}"></i>${esc(p.name)}</button>`).join('')
     + '<button class="chip add" id="addBtn" aria-label="친구 추가">+</button>';
@@ -262,7 +265,7 @@ async function startApp() {
       const v = d.data() || {};
       next[d.id] = {
         name: String(v.name || '?'),
-        color: /^#[0-9a-f]{6}$/i.test(v.color) ? v.color : '#888888',
+        color: /^#[0-9a-f]{6}$/i.test(v.color) ? pastel(v.color) : '#c9c2d4',
         order: Number(v.order) || 0,
         av: dirty.has(d.id) && members[d.id] ? members[d.id].av : decode(v.dates)
       };
