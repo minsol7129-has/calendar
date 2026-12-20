@@ -1,9 +1,10 @@
 import { firebaseConfig } from './firebase-config.js';
 
-const COLORS = ['#9ab8ff', '#ffa3b8', '#8fd8b4', '#ffc58f', '#c7aaff', '#8dd6e3', '#f7aedb', '#d9bfa6'];
+const COLORS = ['#9ab8ff', '#c3a8f5', '#ffc28f', '#8fcfee', '#aab6c8', '#f2d58a', '#d6b9e3', '#d9bfa6'];
+const V1 = ['#9ab8ff', '#ffa3b8', '#8fd8b4', '#ffc58f', '#c7aaff', '#8dd6e3', '#f7aedb', '#d9bfa6'];
 // 예전에 만든 모임의 진한 색도 파스텔로 바꿔서 보여줘요
 const OLD = ['#3366ee', '#e0364f', '#2e9e6b', '#e08a2c', '#8b5cf6', '#0ea5b7', '#ec4899', '#8d6e63'];
-const pastel = c => { const i = OLD.indexOf(String(c).toLowerCase()); return i < 0 ? c : COLORS[i]; };
+const pastel = c => { c = String(c).toLowerCase(); const i = Math.max(OLD.indexOf(c), V1.indexOf(c)); return i < 0 ? c : COLORS[i]; };
 const DOW = ['일', '월', '화', '수', '목', '금', '토'];
 // 시간대: a=오전, p=오후, e=저녁
 const SLOTS = [['a', '오전'], ['p', '오후'], ['e', '저녁']];
